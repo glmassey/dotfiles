@@ -48,3 +48,6 @@ command -v starship >/dev/null && eval "$(starship init bash)"
 
 # Editor
 export EDITOR=nvim
+
+# Fuzzy search: Ctrl-R history, Ctrl-T files, Alt-C folders
+command -v fzf >/dev/null && eval "$(fzf --bash)"
