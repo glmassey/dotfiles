@@ -45,3 +45,6 @@ alias clauded='claude --dangerously-skip-permissions'
 
 # Prompt
 command -v starship >/dev/null && eval "$(starship init bash)"
+
+# Editor
+export EDITOR=nvim
