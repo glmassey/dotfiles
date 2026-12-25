@@ -1,0 +1,19 @@
+# Not in use yet. Copied to .github/workflows/kit.yml, this builds the kit and publishes it as the latest release
+# whenever the kit or a setting in it changes, in place of running kit/release.sh by hand.
+name: kit
+on:
+  push:
+    branches: [main]
+    paths: ['kit/**', 'bashrc', 'init.lua', '.github/workflows/kit.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: kit/build.sh
+      - run: gh release create "kit-$(date -u +%Y%m%d)-${GITHUB_RUN_NUMBER}" dist/* --latest --title "Kit $(date -u +%Y-%m-%d)" --notes "$(cat kit/manifest | grep -v '^#' | awk '{print $1, $2}' | sort -u)"
+        env:
+          GH_TOKEN: ${{ github.token }}

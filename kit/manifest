@@ -1,0 +1,15 @@
+# The kit: the tools that go with me to any Linux server. One line for each tool and architecture.
+# To change a tool, change its lines here (version, checksum, address) and push: the release is built from this file.
+# take: tree:DIR keeps the whole folder DIR of the archive, file:PATH takes one file from it, raw is the download itself.
+#
+# tool     version  arch     sha256                                                            address                                                                                                          take
+nvim       0.13.0   x86_64   c5729f72f4e1928b5a986237f6b9e0751471724734389c3d6110dab857a805a0  https://github.com/neovim/neovim/releases/download/v0.13.0/nvim-linux-x86_64.tar.gz                              tree:nvim-linux-x86_64
+nvim       0.13.0   aarch64  2b7008f7f7dbf794b5d9e9a21422d629b4e46df98954b67eca1e0700c21f98b8  https://github.com/neovim/neovim/releases/download/v0.13.0/nvim-linux-arm64.tar.gz                               tree:nvim-linux-arm64
+rg         16.0.0   x86_64   54268ab4643c00a290a29b0086066d64b3f56236dd805ec64629a86f9bd29fd0  https://github.com/BurntSushi/ripgrep/releases/download/16.0.0/ripgrep-16.0.0-x86_64-unknown-linux-musl.tar.gz   file:ripgrep-16.0.0-x86_64-unknown-linux-musl/rg
+rg         16.0.0   aarch64  374f1886be881e8e8683d7107278f7af1b6017fda75eb97de71f5783f42b0110  https://github.com/BurntSushi/ripgrep/releases/download/16.0.0/ripgrep-16.0.0-aarch64-unknown-linux-musl.tar.gz  file:ripgrep-16.0.0-aarch64-unknown-linux-musl/rg
+fzf        0.76.0   x86_64   7eb7b8db41cd3d996979cc816e79221613aa841ab895943b4156fca44177d4a5  https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-linux_amd64.tar.gz                          file:fzf
+fzf        0.76.0   aarch64  1c392676742a34bbadbfd8d8b5223836016a6da9afdc35e6785e32d57d5e85b4  https://github.com/junegunn/fzf/releases/download/v0.76.0/fzf-0.76.0-linux_arm64.tar.gz                          file:fzf
+jq         1.8.2    x86_64   b1c22172dd303f3be49e935aa56aa48a8b7a46e0bc838b4997d3bb451495870f  https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-linux-amd64                                           raw
+jq         1.8.2    aarch64  8b85c817833814ddca00a144c33705546355afccf0cf39b188f3cdb48b852309  https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-linux-arm64                                           raw
+starship   1.28.1   x86_64   e37c84a07c3ed34da273934c2474380ddac1f1c67a6593051e8a938b04e3e168  https://github.com/starship/starship/releases/download/v1.28.1/starship-x86_64-unknown-linux-musl.tar.gz         file:starship
+starship   1.28.1   aarch64  d75976c3c9dc52da148657e7615ac04f7aa93ae0c87e5c67cd938e252812bdb4  https://github.com/starship/starship/releases/download/v1.28.1/starship-aarch64-unknown-linux-musl.tar.gz        file:starship
