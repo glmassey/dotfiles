@@ -33,7 +33,8 @@ else
 fi
 mkdir -p "$HOME/.local/bin" "$HOME/.config/nvim"
 rm -rf "$HOME/.local/kit"
-tar -xzf "$tmp/kit.tar.gz" -C "$HOME/.local"
+# Not the owner recorded in the archive: unpacked as root, the files would belong to a user this machine lacks.
+tar --no-same-owner -xzf "$tmp/kit.tar.gz" -C "$HOME/.local"
 for tool in "$HOME"/.local/kit/bin/*; do
     name=$(basename "$tool")
     if "$tool" --version >/dev/null 2>&1; then
