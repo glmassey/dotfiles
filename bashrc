@@ -46,8 +46,9 @@ alias clauded='claude --dangerously-skip-permissions'
 # Prompt
 command -v starship >/dev/null && eval "$(starship init bash)"
 
-# Editor: nvim where it is installed, vi on a bare server
-if command -v nvim >/dev/null; then export EDITOR=nvim; else export EDITOR=vi; fi
+# Editor: nvim where it is installed, vi on a bare server. With nvim, man pages open in it too
+# (search with /, K on a reference follows it, q quits); without it, man keeps its usual pager.
+if command -v nvim >/dev/null; then export EDITOR=nvim MANPAGER='nvim +Man!'; else export EDITOR=vi; fi
 
 # Fuzzy search: Ctrl-R history, Ctrl-T files, Alt-C folders
 command -v fzf >/dev/null && eval "$(fzf --bash)"
